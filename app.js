@@ -10,7 +10,7 @@ const fresh=()=>({lang:"de",session:null,stats:{Fanny:{},Axel:{}},sessions:0});
 let state=fresh(), storageOK=true, recording=null, audioURL=null, voiceMap={};
 try{const saved=JSON.parse(localStorage.getItem(storeKey));if(saved&&saved.stats&&saved.stats.Fanny&&saved.stats.Axel){state={...fresh(),...saved};if(!catalog[state.lang])state.lang="de";}}catch(e){storageOK=false;}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(state));}catch(e){storageOK=false;}}
-const parse=s=>s.split("\n").filter(Boolean).map(line=>{const [text,fr,hint="",audio=""]=line.split("|");return{text,fr,hint,audio:audio||text};});
+const parse=s=>s.split("\n").filter(Boolean).map(line=>{const [text,fr,hint="",audio=""]=line.split("|");const display=text.replace(/⏎/g,"\n");return{text:display,fr,hint,audio:audio||display};});
 const all={};
 for(const lang of Object.keys(catalog))catalog[lang].forEach((group,g)=>parse(group[2]).forEach((x,i)=>{const key=lang+":"+g+":"+i;all[key]={...x,key,lang,group:g};}));
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -60,7 +60,7 @@ function totalSeen(lang,person){return Object.keys(all).filter(k=>all[k].lang===
 function newSession(mode,group){
  const lang=state.lang;
  if(state.session&&state.session.step>0&&!window.confirm("Une session est en cours. Commencer une nouvelle session ? Les progrès déjà enregistrés seront conservés."))return;
- let ids=(mode==="review"||mode==="read-review")?weakKeys(lang):Object.keys(all).filter(k=>all[k].lang===lang&&all[k].group===group);
+ let ids=(mode==="review"||mode==="read-review")?weakKeys(lang):Object.keys(all).filter(k=>all[k].lang===lang&&(group===-1?all[k].group<4:all[k].group===group));
  if(mode!=="scene"&&!ids.length){notice("Aucune expression à réviser pour le moment.");return;}
  state.session={lang,mode,group,ids,step:0,answer:null,reveal:false,orderVersion:2};save();renderSession();
 }
@@ -77,9 +77,11 @@ function renderHome(){
  if(weakKeys(lang).length)app.append(btn("↻ Réviser les expressions difficiles ("+weakKeys(lang).length+")",()=>newSession(lang==="ru"?"read-review":"review",0),"wide"));
  app.append(node("h2",lang==="ru"?"Apprendre à lire le cyrillique":"Apprendre par situation"));
  if(lang==="ru")app.append(node("p","Alphabet russe (33 lettres), puis lecture de mots, menus et étiquettes. Objectif : déchiffrer avant de chercher à comprendre. Les accents indiqués sur les mots russes sont pédagogiques ; ils disparaissent souvent dans la vie réelle.","small"));
+ if(lang==="ru")app.append(btn("🔤 Test des 33 lettres mélangées",()=>newSession("visual",-1),"primary wide"));
+ if(lang==="de")app.append(btn("📖 Aller aux exercices de lecture",()=>{const el=document.getElementById("reading-start");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},"wide"));
  for(let i=0;i<groups.length;i++){
  const [title,icon,body]=groups[i],n=parse(body).length;
- const card=node("section",undefined,"panel lesson");card.append(node("h3",icon+" "+title),node("p",n+(lang==="ru"?(i<4?" lettres":" mots et expressions"):" expressions")+" · à tour de rôle","small"));
+ const card=node("section",undefined,"panel lesson");if(lang==="de"&&title.startsWith("Lecture 1"))card.id="reading-start";card.append(node("h3",icon+" "+title),node("p",n+(lang==="ru"?(i<4?" lettres":" mots et expressions"):" expressions")+" · à tour de rôle","small"));
  const buttons=node("div",undefined,"actions");if(lang==="ru"){buttons.append(btn("Lire à voix haute",()=>newSession("read",i),"primary"),btn(i<4?"Reconnaître les lettres":"Reconnaître le sens",()=>newSession("visual",i)));}else if(lang==="de"&&/^(Lecture |Prononciation)/.test(title)){buttons.append(btn("Lire à voix haute",()=>newSession("read",i),"primary"),btn("Écouter & répéter",()=>newSession("study",i)));}else{buttons.append(btn("Écouter & répéter",()=>newSession("study",i),"primary"),btn("Comprendre",()=>newSession("quiz",i)),btn("Parler",()=>newSession("speak",i)));}card.append(buttons);app.append(card);
  }
  if(scenes[lang].length)app.append(node("h2","Jeux de rôle à deux"));scenes[lang].forEach((g,i)=>{const card=node("section",undefined,"panel scene");card.append(node("h3",g[0]),node("p",g[1]+" ↔ "+g[2]+" · puis échangez vos rôles","small"),btn("Jouer le dialogue",()=>newSession("scene",i),"primary"));app.append(card);});
@@ -104,11 +106,11 @@ function renderSession(){
  const person=names[s.step%2];promptHeader(app,person,s.step,total,(s.mode==="review"||s.mode==="read-review")?"Révision":catalog[lang][x.group][0],s.mode==="read"||s.mode==="read-review"?"Lis d’abord sans aide. Ton partenaire écoute, puis comparez avec le modèle.":s.mode==="visual"?"Observe et choisis la bonne réponse.":s.mode==="quiz"?"Écoute et choisis le sens.":s.mode==="speak"?"Dis la phrase dans la langue cible avant de révéler le modèle.":"Écoute le modèle, répète, puis évalue ton aisance.");
  const card=node("section",undefined,"panel task");app.append(card);
  if(s.mode==="quiz"||s.mode==="visual"){
-  if(s.mode==="visual"){card.append(node("h2",x.group<4&&lang==="ru"?"Quel est le son de cette lettre ?":"Que signifie ce mot ?"));const target=node("p",x.text,"target");target.lang=locale[lang];card.append(target);}else card.append(node("h2","Qu’est-ce que tu entends ?"),audioButtons(x.audio||x.text,lang));const opts=node("div",undefined,"options");
+  if(s.mode==="visual"){card.append(node("h2",x.group<4&&lang==="ru"?"Quel est le son ou le rôle de cette lettre ?":"Que signifie ce mot ?"));const target=node("p",x.text,"target");target.lang=locale[lang];card.append(target);}else card.append(node("h2","Qu’est-ce que tu entends ?"),audioButtons(x.audio||x.text,lang));const opts=node("div",undefined,"options");
   for(const a of choices(x,s)){const b=btn(a,()=>{if(s.answer!==null)return;s.answer=a;mark(person,x.key,a===x.fr?"correct":"wrong");renderSession();},s.answer!==null?(a===x.fr?"correct":a===s.answer?"incorrect":""):"");b.disabled=s.answer!==null;opts.append(b);}card.append(opts);
   if(s.answer!==null){card.append(node("p",s.answer===x.fr?"Bien joué !":"À revoir : "+x.fr,"tip"),itemView(x,lang),btn("Suivant →",advance,"primary wide"));}
  }else if(s.mode==="read"||s.mode==="read-review"){
-  const target=node("p",x.text,"target");target.lang=locale[lang];card.append(target);
+  const target=node("p",x.text,"target");target.lang=locale[lang];if(lang==="ru"&&x.group>=4&&!s.reveal)target.textContent=x.text.normalize("NFD").replace(/\u0301/g,"").normalize("NFC");card.append(target);
   if(!s.reveal){card.append(btn("Vérifier avec le modèle audio",()=>{s.reveal=true;save();renderSession();},"primary wide"));}
   else{card.append(node("p",x.fr,"translation"));if(x.hint)card.append(node("p",x.hint,"tip"));if(x.audio!==x.text)card.append(node("p","Audio : exemple en contexte ("+x.audio+")","small"));card.append(audioButtons(x.audio||x.text,lang),micBox(x.audio||x.text,lang));const row=node("div",undefined,"actions");row.append(btn("À revoir",()=>{mark(person,x.key,"hard");advance();}),btn("Je suis à l’aise →",()=>{mark(person,x.key,"easy");advance();},"primary"));card.append(row);}
  }else{
