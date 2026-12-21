@@ -100,13 +100,19 @@ Mode par défaut : Fanny + Axel sur le même appareil. Ne pas complexifier avec 
 - Ne jamais intégrer de clé API secrète au dépôt public.
 - Préserver les identifiants des leçons et la compatibilité des données de progression lors des mises à jour.
 
-## État de référence — version 2
+## État de référence — version 3
 
 Dernier état vérifié lors de la rédaction de ce fichier (à réactualiser depuis le dépôt) :
 - Allemand : 240 expressions et textes, 22 modules, 11 dialogues ; 34 exercices dans les cinq nouveaux modules de lecture.
 - Arabe syrien : 148 expressions, 13 modules, 8 dialogues.
-- Cyrillique : 103 entrées dont les 33 lettres, 9 modules.
-- Total : 491 contenus pédagogiques, 44 modules, 19 jeux de rôle.
+- Cyrillique : 113 entrées dont les 33 lettres, 10 modules (dont une passerelle de lecture des syllabes).
+- Total : 501 contenus pédagogiques, 45 modules, 19 jeux de rôle.
+
+### Parcours guidé par langue
+
+L'accueil doit rester simple : choisir une des trois langues puis appuyer sur Commencer, Continuer ou Reprendre. L'ordre est défini par PLAN dans app.js. Les étapes sont découpées en lots de six entrées au maximum, avec activités successives (découverte, compréhension, expression ou lecture selon le type de contenu) et jeux de rôle intercalés. Le cyrillique commence par les quatre familles de lettres, puis le test des 33 lettres, les syllabes et les mots. L'accès libre aux leçons et les révisions restent facultatifs et repliés. Chaque langue a une session interrompue indépendante ; les étapes terminées, les réglages de voix et les anciens scores sont conservés dans le même stockage local. Les identifiants des étapes et des entrées doivent rester stables.
+
+Au moment de la V3 : 137 étapes allemand, 95 arabe syrien, 50 cyrillique. Les tests simulés ont confirmé la migration des données V2, la couverture de toutes les entrées, la reprise entre langues, l'avancement, les quiz, la lecture et les jeux de rôle. GitHub Pages et le fonctionnement réel sur téléphone restent à contrôler. Les scripts sont versionnés dans index.html et précachés dans sw.js : maintenir ces versions cohérentes lors des mises à jour.
 
 Principaux fichiers :
 - `index.html`
