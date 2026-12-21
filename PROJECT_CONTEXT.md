@@ -141,7 +141,7 @@ La syntaxe du code et plusieurs parcours simulés ont été vérifiés. Le fonct
 8. Développer et publier directement sur GitHub les modifications demandées.
 9. Vérifier le code, tester autant que possible et actualiser le cache PWA si nécessaire.
 10. Indiquer clairement les modifications réalisées et les points restant à vérifier ; ne pas prétendre avoir testé ce qui ne l'a pas été.
-11. Actualiser ce fichier lorsque les objectifs, choix techniques ou l'état de référence changent de manière importante.
+11. **Obligatoire à chaque mise à jour de l’application, même mineure : mettre à jour ce fichier PROJECT_CONTEXT.md directement sur GitHub avant de terminer l’intervention.** Y consigner les changements, la version ou le commit de référence, les tests effectués, les éventuels problèmes et les nouvelles consignes. Vérifier et actualiser les informations devenues obsolètes. Conserver cette instruction dans le fichier et dans le prompt court de reprise pour que cette obligation se transmette automatiquement à chaque nouvelle conversation.
 
 Sois force de proposition : réfléchis aux situations réelles auxquelles nous pourrions être confrontés et aux meilleures méthodes pour nous faire progresser.
 
@@ -151,5 +151,5 @@ La nouvelle demande sera formulée dans la conversation qui renvoie à ce fichie
 
 ### Prompt court de reprise
 
-> Reprends le projet LANGUAGE : https://github.com/FannyCpd12700/LANGUAGE. Lis PROJECT_CONTEXT.md et analyse la dernière version du code. Respecte le parcours guidé, le fonctionnement à deux et la conservation des progrès. Travaille directement sur GitHub, sans artifact. Voici ma nouvelle demande : …
+> Reprends le projet LANGUAGE : https://github.com/FannyCpd12700/LANGUAGE. Lis PROJECT_CONTEXT.md et analyse la dernière version du code. Respecte le parcours guidé, le fonctionnement à deux et la conservation des progrès. Travaille directement sur GitHub, sans artifact. Après chaque mise à jour de l’application, actualise obligatoirement PROJECT_CONTEXT.md sur GitHub, en conservant cette instruction et le prompt court de reprise. Voici ma nouvelle demande : …
 
