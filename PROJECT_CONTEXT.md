@@ -110,6 +110,8 @@ Dernier état vérifié lors de la rédaction de ce fichier (à réactualiser de
 
 ### Parcours guidé par langue
 
+**Préférence prioritaire de Fanny : supprimer les hésitations et les choix inutiles.** Après avoir choisi la langue, le duo suit un ordre pédagogique prédéfini. Un seul bouton principal doit proposer la prochaine étape ou reprendre la session en cours. Ne pas réintroduire un catalogue de choix sur l'accueil ; intégrer les futurs exercices dans le parcours au bon niveau de difficulté. Les accès libres et réglages restent secondaires.
+
 L'accueil doit rester simple : choisir une des trois langues puis appuyer sur Commencer, Continuer ou Reprendre. L'ordre est défini par PLAN dans app.js. Les étapes sont découpées en lots de six entrées au maximum, avec activités successives (découverte, compréhension, expression ou lecture selon le type de contenu) et jeux de rôle intercalés. Le cyrillique commence par les quatre familles de lettres, puis le test des 33 lettres, les syllabes et les mots. L'accès libre aux leçons et les révisions restent facultatifs et repliés. Chaque langue a une session interrompue indépendante ; les étapes terminées, les réglages de voix et les anciens scores sont conservés dans le même stockage local. Les identifiants des étapes et des entrées doivent rester stables.
 
 Au moment de la V3 : 137 étapes allemand, 95 arabe syrien, 50 cyrillique. Les tests simulés ont confirmé la migration des données V2, la couverture de toutes les entrées, la reprise entre langues, l'avancement, les quiz, la lecture et les jeux de rôle. GitHub Pages et le fonctionnement réel sur téléphone restent à contrôler. Les scripts sont versionnés dans index.html et précachés dans sw.js : maintenir ces versions cohérentes lors des mises à jour.
@@ -146,3 +148,8 @@ Sois force de proposition : réfléchis aux situations réelles auxquelles nous 
 ## Nouvelle demande
 
 La nouvelle demande sera formulée dans la conversation qui renvoie à ce fichier.
+
+### Prompt court de reprise
+
+> Reprends le projet LANGUAGE : https://github.com/FannyCpd12700/LANGUAGE. Lis PROJECT_CONTEXT.md et analyse la dernière version du code. Respecte le parcours guidé, le fonctionnement à deux et la conservation des progrès. Travaille directement sur GitHub, sans artifact. Voici ma nouvelle demande : …
+
