@@ -61,8 +61,8 @@ function preferredVoice(lang){const vs=voiceList(lang);return vs.find(v=>v.name=
 function speak(text,lang,slow=false){
  if(!("speechSynthesis" in window)){notice("La synthèse vocale n’est pas disponible dans ce navigateur.");return;}
  const voices=speechSynthesis.getVoices(),v=preferredVoice(lang);
- if(voices.length&&!v){notice("Aucune voix "+labels[lang]+" disponible. Ajoute une voix dans les réglages de ton téléphone.");return;}
- stopAudio();const u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang:locale[lang];if(v)u.voice=v;u.rate=slow?0.68:0.94;
+ if(voices.length&&!v&&lang!=="ar"){notice("Aucune voix "+labels[lang]+" disponible. Ajoute une voix dans les réglages de ton téléphone.");return;}
+ stopAudio();const u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang:(lang==="ar"?"ar":locale[lang]);if(v)u.voice=v;u.rate=slow?0.68:0.94;
  notice(lang==="ar"&&(!v||v.lang.toLowerCase()!=="ar-sy")?"Voix arabe de secours : elle peut prononcer en arabe standard, pas en syrien.":"Écoute, puis répète à voix haute.");
  u.onerror=()=>notice("Lecture audio impossible. Vérifie les voix de ton appareil et réessaie.");
  speechSynthesis.speak(u);
